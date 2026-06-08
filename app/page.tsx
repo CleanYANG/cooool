@@ -1,5 +1,4 @@
 import { AboutSection } from "@/components/about-section";
-import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
 import { FutureSection } from "@/components/future-section";
 import { Hero } from "@/components/hero";
@@ -14,7 +13,6 @@ export default function Home() {
       <AboutSection />
       <WorksGallery />
       <FutureSection />
-      <ContactSection />
       <Footer />
     </main>
   );

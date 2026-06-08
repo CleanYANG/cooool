@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --background: #f4f1ea;
+  --background: #ffff;
   --foreground: #0d0d0d;
   --muted: #5d5d5d;
   --surface: rgba(255, 255, 255, 0.78);
@@ -22,9 +22,7 @@ html {
 
 body {
   margin: 0;
-  background:
-    radial-gradient(circle at top left, rgba(255, 255, 255, 0.82), transparent 24%),
-    linear-gradient(180deg, #f3f0e8 0%, #f1eee5 100%);
+  background: var(--background);
   color: var(--foreground);
 }
 
@@ -43,4 +41,571 @@ img {
 
 ::selection {
   background: rgba(13, 13, 13, 0.14);
+}
+
+.universe-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(129, 159, 255, 0.16), transparent 20%),
+    radial-gradient(circle at 78% 24%, rgba(196, 209, 255, 0.2), transparent 18%),
+    radial-gradient(circle at 52% 72%, rgba(215, 222, 255, 0.18), transparent 24%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0), rgba(211, 219, 255, 0.14) 52%, rgba(255, 255, 255, 0) 78%);
+  pointer-events: none;
+}
+
+.universe-page {
+  background:
+    radial-gradient(circle at top, rgba(214, 225, 255, 0.26), transparent 28%),
+    linear-gradient(180deg, #fff 0%, #fbfcff 58%, #ffffff 100%);
+}
+
+.universe-dust {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 12% 24%, rgba(13, 13, 13, 0.24) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 78% 18%, rgba(13, 13, 13, 0.24) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 68% 74%, rgba(13, 13, 13, 0.18) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 28% 62%, rgba(13, 13, 13, 0.18) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 88% 54%, rgba(13, 13, 13, 0.16) 0 1px, transparent 1.5px);
+  opacity: 0.7;
+  animation: universeFloat 18s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.universe-grid {
+  position: absolute;
+  inset: -10%;
+  background-image:
+    linear-gradient(rgba(13, 13, 13, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 13, 13, 0.04) 1px, transparent 1px);
+  background-size: 7.5rem 7.5rem;
+  mask-image: radial-gradient(circle at center, black 25%, transparent 75%);
+  opacity: 0.28;
+  transform: perspective(900px) rotateX(78deg) scale(1.45);
+  transform-origin: center 65%;
+  pointer-events: none;
+}
+
+.universe-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(143, 170, 255, 0.22), rgba(214, 223, 255, 0.12) 34%, transparent 70%);
+  filter: blur(20px);
+  transform: translate(-50%, -50%);
+  animation: universePulse 7s ease-in-out infinite;
+}
+
+.universe-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11rem;
+  height: 11rem;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(221, 230, 255, 0.85) 26%, rgba(175, 191, 255, 0.34) 46%, transparent 72%);
+  box-shadow:
+    0 0 60px rgba(156, 177, 255, 0.35),
+    0 0 120px rgba(156, 177, 255, 0.22);
+  transform: translate(-50%, -50%);
+  animation: universeCorePulse 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.universe-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgba(13, 13, 13, 0.08);
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.universe-ring-one {
+  width: 20rem;
+  height: 20rem;
+  animation: universeCenterSpin 28s linear infinite;
+}
+
+.universe-ring-two {
+  width: 32rem;
+  height: 18rem;
+  transform: translate(-50%, -50%) rotate(24deg);
+  animation: universeTilt 22s linear infinite;
+}
+
+.universe-ring-three {
+  width: 44rem;
+  height: 24rem;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  animation: universeTiltReverse 30s linear infinite;
+}
+
+.universe-orbit {
+  position: absolute;
+  border: 1px solid rgba(13, 13, 13, 0.08);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.universe-orbit-one {
+  right: -4rem;
+  top: -3rem;
+  width: 24rem;
+  height: 24rem;
+  animation: universeSpin 34s linear infinite;
+}
+
+.universe-orbit-two {
+  left: 8%;
+  bottom: -6rem;
+  width: 34rem;
+  height: 16rem;
+  transform: rotate(-12deg);
+  animation: universeDrift 11s ease-in-out infinite;
+}
+
+.universe-orbit-three {
+  right: 10%;
+  bottom: 14%;
+  width: 10rem;
+  height: 10rem;
+  animation: universePulse 9s ease-in-out infinite;
+}
+
+.universe-star {
+  position: absolute;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 9999px;
+  background: rgba(13, 13, 13, 0.8);
+  box-shadow: 0 0 10px rgba(144, 168, 255, 0.3);
+  pointer-events: none;
+}
+
+.universe-star-one {
+  left: 12%;
+  top: 20%;
+  animation: universeBlink 5s ease-in-out infinite;
+}
+
+.universe-star-two {
+  left: 46%;
+  top: 28%;
+  animation: universeBlink 7s ease-in-out infinite 1s;
+}
+
+.universe-star-three {
+  right: 18%;
+  bottom: 24%;
+  animation: universeBlink 6s ease-in-out infinite 0.5s;
+}
+
+.universe-star-four {
+  right: 34%;
+  top: 58%;
+  animation: universeBlink 8s ease-in-out infinite 1.5s;
+}
+
+.universe-star-five {
+  left: 22%;
+  bottom: 19%;
+  animation: universeBlink 9s ease-in-out infinite 2s;
+}
+
+.universe-star-six {
+  right: 12%;
+  top: 16%;
+  animation: universeBlink 6.5s ease-in-out infinite 0.7s;
+}
+
+.universe-star-seven {
+  left: 58%;
+  bottom: 14%;
+  animation: universeBlink 10s ease-in-out infinite 1.2s;
+}
+
+.universe-comet {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(13, 13, 13, 0), rgba(131, 156, 255, 0.8), rgba(13, 13, 13, 0));
+  transform-origin: left center;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.universe-comet-one {
+  top: 26%;
+  left: 8%;
+  width: 9rem;
+  transform: rotate(18deg);
+  animation: universeSweepOne 14s ease-in-out infinite;
+}
+
+.universe-comet-two {
+  right: 10%;
+  bottom: 20%;
+  width: 7rem;
+  transform: rotate(-28deg);
+  animation: universeSweepTwo 18s ease-in-out infinite 2s;
+}
+
+.universe-panel {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid rgba(13, 13, 13, 0.06);
+  background: rgba(255, 255, 255, 0.52);
+  box-shadow:
+    0 30px 80px rgba(13, 13, 13, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.34) inset;
+  backdrop-filter: blur(12px);
+}
+
+.universe-panel-main {
+  position: relative;
+  z-index: 3;
+  width: min(34rem, 72vw);
+  padding: 0.9rem;
+  border-radius: 2rem;
+  transform: rotate(-3deg);
+  animation: universeCardMain 14s ease-in-out infinite;
+}
+
+.universe-panel-top {
+  z-index: 4;
+  top: 4%;
+  right: 7%;
+  width: min(17rem, 38vw);
+  padding: 0.7rem;
+  border-radius: 1.7rem;
+  transform: rotate(8deg);
+  animation: universeCardTop 12s ease-in-out infinite;
+}
+
+.universe-panel-bottom {
+  z-index: 2;
+  bottom: 2%;
+  left: 7%;
+  width: min(15rem, 34vw);
+  padding: 0.7rem;
+  border-radius: 1.7rem;
+  transform: rotate(-8deg);
+  animation: universeCardBottom 16s ease-in-out infinite;
+}
+
+.universe-foreground-orbit {
+  position: absolute;
+  z-index: 5;
+  border: 1px solid rgba(103, 128, 214, 0.2);
+  border-radius: 9999px;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.universe-foreground-orbit-one {
+  inset: 12% 18%;
+  animation: universeForegroundSpin 26s linear infinite;
+}
+
+.universe-foreground-orbit-two {
+  left: 9%;
+  top: 20%;
+  width: 82%;
+  height: 44%;
+  transform: rotate(-18deg);
+  animation: universeForegroundTilt 22s ease-in-out infinite;
+}
+
+.universe-foreground-orbit-three {
+  left: 18%;
+  top: 8%;
+  width: 64%;
+  height: 72%;
+  transform: rotate(18deg);
+  animation: universeForegroundTiltReverse 28s ease-in-out infinite;
+}
+
+.universe-foreground-star {
+  position: absolute;
+  z-index: 6;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 9999px;
+  background: rgba(124, 146, 226, 0.9);
+  box-shadow: 0 0 14px rgba(124, 146, 226, 0.45);
+  pointer-events: none;
+}
+
+.universe-foreground-star-one {
+  top: 26%;
+  left: 24%;
+  animation: universeBlink 4.8s ease-in-out infinite;
+}
+
+.universe-foreground-star-two {
+  top: 34%;
+  right: 26%;
+  animation: universeBlink 6.2s ease-in-out infinite 1s;
+}
+
+.universe-foreground-star-three {
+  bottom: 24%;
+  left: 34%;
+  animation: universeBlink 5.6s ease-in-out infinite 0.8s;
+}
+
+.universe-foreground-glow {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 58%;
+  height: 58%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(173, 190, 255, 0.08), transparent 72%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .universe-panel-main {
+    width: min(25rem, 72vw);
+  }
+
+  .universe-panel-top {
+    top: 1%;
+    right: 0;
+    width: min(11rem, 34vw);
+  }
+
+  .universe-panel-bottom {
+    bottom: 0;
+    left: 0;
+    width: min(10rem, 32vw);
+  }
+
+  .universe-foreground-orbit-one {
+    inset: 16% 10%;
+  }
+}
+
+@media (max-width: 767px) {
+  .universe-panel-main {
+    width: min(18rem, 72vw);
+    padding: 0.55rem;
+    border-radius: 1.35rem;
+  }
+
+  .universe-panel-top {
+    top: 8%;
+    right: -2%;
+    width: min(8.2rem, 32vw);
+    padding: 0.45rem;
+    border-radius: 1.1rem;
+  }
+
+  .universe-panel-bottom {
+    bottom: 8%;
+    left: -2%;
+    width: min(7.8rem, 31vw);
+    padding: 0.45rem;
+    border-radius: 1.1rem;
+  }
+
+  .universe-foreground-orbit-one {
+    inset: 22% 4%;
+  }
+
+  .universe-foreground-orbit-two {
+    left: 2%;
+    width: 96%;
+  }
+
+  .universe-foreground-orbit-three {
+    left: 10%;
+    width: 80%;
+  }
+}
+
+@keyframes universeSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes universeCenterSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes universeDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-12deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(-8deg);
+  }
+}
+
+@keyframes universeTilt {
+  from {
+    transform: translate(-50%, -50%) rotate(24deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(384deg);
+  }
+}
+
+@keyframes universeTiltReverse {
+  from {
+    transform: translate(-50%, -50%) rotate(-18deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-378deg);
+  }
+}
+
+@keyframes universePulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes universeCorePulse {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@keyframes universeBlink {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.8);
+  }
+}
+
+@keyframes universeSweepOne {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: rotate(18deg) translate3d(0, 0, 0) scaleX(0.84);
+  }
+  50% {
+    opacity: 0.7;
+    transform: rotate(18deg) translate3d(18px, -8px, 0) scaleX(1);
+  }
+}
+
+@keyframes universeSweepTwo {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: rotate(-28deg) translate3d(0, 0, 0) scaleX(0.84);
+  }
+  50% {
+    opacity: 0.7;
+    transform: rotate(-28deg) translate3d(18px, -8px, 0) scaleX(1);
+  }
+}
+
+@keyframes universeFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes universeCardMain {
+  0%,
+  100% {
+    transform: rotate(-3deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(-1deg) translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes universeCardTop {
+  0%,
+  100% {
+    transform: rotate(8deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(6deg) translate3d(8px, -10px, 0);
+  }
+}
+
+@keyframes universeCardBottom {
+  0%,
+  100% {
+    transform: rotate(-8deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(-6deg) translate3d(-8px, 10px, 0);
+  }
+}
+
+@keyframes universeForegroundSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes universeForegroundTilt {
+  0%,
+  100% {
+    transform: rotate(-18deg) scale(1);
+  }
+  50% {
+    transform: rotate(-14deg) scale(1.02);
+  }
+}
+
+@keyframes universeForegroundTiltReverse {
+  0%,
+  100% {
+    transform: rotate(18deg) scale(1);
+  }
+  50% {
+    transform: rotate(14deg) scale(0.98);
+  }
 }
